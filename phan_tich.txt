@@ -1,0 +1,51 @@
+Phân tích logic
+
+1.Vai trò của @RestController
+- annotation chuyên dùng để xây dựng RESTful API trong Spring Boot.
+- dữ liệu trả về từ các phương thức sẽ được tự động chuyển đổi thành JSON
+thay vì render ra trang HTML như @Controller.
+
+Trong bài toán, ứng dụng di động sẽ giao tiếp với Backend thông qua HTTP và JSON
+Vì vậy:
+-Mobile App gửi dữ liệu JSON lên API.
+-Backend xử lý dữ liệu.
+-Backend trả về JSON kết quả.
+
+Điều này giúp Backend có thể phục vụ nhiều loại client khác nhau như:
+-Android App
+-iOS App
+-Hệ thống bên thứ ba
+
+=> lựa chọn phù hợp nhất cho các API đăng ký và đăng nhập.
+
+2.Vai trò của @RequestBody
+- dùng để nhận dữ liệu JSON từ phần Body của HTTP Request và tự động ánh xạ (mapping) sang đối tượng Java.
+
+Ví dụ khi client gửi:
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+Spring Boot sẽ tự động chuyển dữ liệu JSON này thành một đối tượng DTO.
+
+Lợi ích:
+- Không cần đọc thủ công JSON.
+- Mã nguồn ngắn gọn, dễ bảo trì.
+- Hỗ trợ validation
+- Phù hợp với chuẩn RESTful API.
+
+Trong bài toán, cả API đăng ký và đăng nhập đều nhận username và password dưới dạng JSON
+nên @RequestBody là bắt buộc.
+
+3.Vai trò của ResponseEntity
+- cho phép kiểm soát toàn bộ HTTP Response bao gồm:
++ HTTP Status Code
++ Header
++ Body
+
+Thay vì chỉ trả về dữ liệu: return "Success"; có thể trả về các HttpStatus
+cùng với nội dung JSON phù hợp.
+
+Điều này rất quan trọng đối với ứng dụng mobile vì client thường dựa vào HTTP Status Code để xử lý nghiệp vụ.
+-> Frontend có thể hiển thị thông báo chính xác cho người dùng.
